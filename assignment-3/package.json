@@ -1,0 +1,20 @@
+{
+  "name": "fashion-store-assignment-3",
+  "version": "1.0.0",
+  "description": "Fashion Store built with Node.js, Express, and EJS following the instructor MVC-style structure",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "config": "^4.4.1",
+    "ejs": "^5.0.2",
+    "express": "^5.2.1",
+    "express-ejs-layouts": "^2.5.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

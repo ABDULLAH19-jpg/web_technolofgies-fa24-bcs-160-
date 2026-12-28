@@ -1,0 +1,54 @@
+<!-- HERO BANNER -->
+<section class="hero-section">
+    <div class="hero-content">
+        <p>FLORAL MUSE COLLECTION</p>
+        <h1>NEW ARRIVALS</h1>
+        <a href="#products" class="hero-btn">SHOP NOW</a>
+    </div>
+</section>
+
+<!-- SECTION HEADING -->
+<section class="section-heading">
+    <p>EXPLORE OUR COLLECTION</p>
+    <h2>NEW ARRIVALS</h2>
+    <div class="heading-line"></div>
+</section>
+
+<!-- PRODUCT SECTION (Rendered dynamically from /products.json via Fetch API) -->
+<section class="container-fluid product-section" id="products">
+
+    <!-- SEARCH AND SORT CONTROLS -->
+    <div class="product-controls">
+        <input
+            type="search"
+            id="product-search"
+            placeholder="Search products..."
+            aria-label="Search products"
+        >
+        <button type="button" id="sort-price">
+            SORT BY PRICE: DEFAULT
+        </button>
+    </div>
+
+    <!-- CATEGORY FILTERS -->
+    <div class="category-filters" role="radiogroup" aria-label="Filter by category">
+        <input type="radio" name="category" id="filter-all" value="all" checked>
+        <label for="filter-all">All</label>
+
+        <input type="radio" name="category" id="filter-unstitched" value="unstitched">
+        <label for="filter-unstitched">Unstitched</label>
+
+        <input type="radio" name="category" id="filter-ready" value="ready">
+        <label for="filter-ready">Ready to Wear</label>
+
+        <input type="radio" name="category" id="filter-accessories" value="accessories">
+        <label for="filter-accessories">Accessories</label>
+    </div>
+
+    <!-- LOADING / EMPTY / ERROR STATUS -->
+    <p id="grid-status" class="grid-status" aria-live="polite">Loading products...</p>
+
+    <!-- PRODUCT GRID (Populated by /js/products.js) -->
+    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 g-md-4" id="product-grid" hidden></div>
+
+</section>

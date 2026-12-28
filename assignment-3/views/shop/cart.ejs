@@ -1,0 +1,129 @@
+<section class="section-heading cart-page-heading">
+    <p>REVIEW YOUR BAG</p>
+    <h1>SHOPPING CART</h1>
+    <div class="heading-line"></div>
+</section>
+
+<section class="container cart-page-container">
+
+    <!-- ORDER CONFIRMATION (Shown after valid checkout) -->
+    <div id="order-confirmation" class="order-confirmation" hidden aria-live="polite"></div>
+
+    <!-- EMPTY CART STATE -->
+    <div id="empty-cart-state" class="empty-cart-state" hidden>
+        <i class="fa-solid fa-bag-shopping empty-bag-icon" aria-hidden="true"></i>
+        <h2>Your shopping bag is empty</h2>
+        <p>Browse our latest arrivals and add items to your cart to proceed to checkout.</p>
+        <a href="/#products" class="hero-btn">BROWSE PRODUCTS</a>
+    </div>
+
+    <!-- CART ITEMS + SUMMARY + CHECKOUT -->
+    <div id="cart-layout" class="cart-layout" hidden>
+
+        <!-- LEFT: CART ITEMS -->
+        <div class="cart-items-panel">
+            <div class="cart-panel-header">
+                <h2>YOUR ITEMS (<span id="summary-item-count">0 items</span>)</h2>
+                <button type="button" id="clear-cart-btn" class="clear-cart-btn">Clear Cart</button>
+            </div>
+
+            <!-- Rendered dynamically by /js/cart-page.js using map() -->
+            <div id="cart-items"></div>
+
+            <a href="/#products" class="back-link"><i class="fa-solid fa-arrow-left"></i> Continue Shopping</a>
+        </div>
+
+        <!-- RIGHT: ORDER SUMMARY + CHECKOUT FORM -->
+        <aside class="cart-summary-panel">
+            <div class="summary-card">
+                <h2>ORDER SUMMARY</h2>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="summary-subtotal">Rs. 0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Standard Shipping</span>
+                    <span id="summary-shipping">Rs. 0</span>
+                </div>
+                <p id="shipping-note" class="shipping-note"></p>
+
+                <div class="summary-divider"></div>
+
+                <div class="summary-row summary-total-row">
+                    <span>Total</span>
+                    <span id="summary-total">Rs. 0</span>
+                </div>
+            </div>
+
+            <div class="checkout-card">
+                <h2>CHECKOUT DETAILS</h2>
+
+                <form id="checkout-form" novalidate>
+                    <div class="checkout-field">
+                        <label for="checkout-name" class="form-label">FULL NAME</label>
+                        <input
+                            type="text"
+                            id="checkout-name"
+                            name="name"
+                            class="form-control checkout-input"
+                            placeholder="Abdullah Ahmed"
+                            autocomplete="name"
+                            required
+                        >
+                        <small id="error-name" class="error-text" role="alert"></small>
+                    </div>
+
+                    <div class="checkout-field">
+                        <label for="checkout-email" class="form-label">EMAIL ADDRESS</label>
+                        <input
+                            type="email"
+                            id="checkout-email"
+                            name="email"
+                            class="form-control checkout-input"
+                            placeholder="name@example.com"
+                            autocomplete="email"
+                            required
+                        >
+                        <small id="error-email" class="error-text" role="alert"></small>
+                    </div>
+
+                    <div class="checkout-field">
+                        <label for="checkout-phone" class="form-label">PHONE NUMBER</label>
+                        <input
+                            type="tel"
+                            id="checkout-phone"
+                            name="phone"
+                            class="form-control checkout-input"
+                            placeholder="0300-1234567"
+                            autocomplete="tel"
+                            required
+                        >
+                        <small id="error-phone" class="error-text" role="alert"></small>
+                    </div>
+
+                    <div class="checkout-field">
+                        <label for="checkout-address" class="form-label">DELIVERY ADDRESS</label>
+                        <textarea
+                            id="checkout-address"
+                            name="address"
+                            rows="3"
+                            class="form-control checkout-input"
+                            placeholder="House #, Street, Area, City"
+                            autocomplete="street-address"
+                            required
+                        ></textarea>
+                        <small id="error-address" class="error-text" role="alert"></small>
+                    </div>
+
+                    <p id="checkout-form-error" class="form-level-error" role="alert"></p>
+
+                    <button type="submit" id="checkout-submit-btn" class="detail-cart-btn">
+                        PLACE ORDER
+                    </button>
+                </form>
+            </div>
+        </aside>
+
+    </div>
+</section>
