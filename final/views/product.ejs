@@ -1,0 +1,65 @@
+<%- include("partials/header", { title: "Fashion Store | " + product.name }) %>
+
+<main>
+    <div class="container product-detail-container">
+        <div class="row g-4 align-items-center">
+
+            <!-- Product Image Column -->
+            <div class="col-lg-6">
+                <div class="detail-image">
+                    <img src="<%= product.image %>" alt="<%= product.name %>">
+                </div>
+            </div>
+
+            <!-- Product Info Column -->
+            <div class="col-lg-6">
+                <div class="product-detail-info">
+                    <p class="product-category"><%= product.category.toUpperCase() %></p>
+                    <h1><%= product.name %></h1>
+                    <p class="detail-price">Rs. <%= Number(product.price).toFixed(2) %></p>
+
+                    <p class="stock-status <%= product.stock > 0 ? 'in-stock' : 'out-of-stock' %>">
+                        <% if (product.stock > 0) { %>
+                            In stock (<%= product.stock %> available)
+                        <% } else { %>
+                            Out of stock
+                        <% } %>
+                    </p>
+
+                    <div class="detail-divider"></div>
+
+                    <h5>DESCRIPTION</h5>
+                    <p class="description"><%= product.description %></p>
+
+                    <% if (product.stock > 0) { %>
+                        <form action="/cart/add/<%= product._id %>" method="POST">
+                            <div class="mb-3">
+                                <label for="quantityInput" class="form-label">QUANTITY (MAX <%= maxQty %>)</label>
+                                <input
+                                    type="number"
+                                    id="quantityInput"
+                                    name="quantity"
+                                    class="form-control quantity-input"
+                                    value="1"
+                                    min="1"
+                                    max="<%= Math.min(maxQty, product.stock) %>"
+                                >
+                            </div>
+                            <button type="submit" class="detail-cart-btn">ADD TO CART</button>
+                        </form>
+                    <% } else { %>
+                        <button type="button" class="detail-cart-btn out-of-stock-btn" disabled>OUT OF STOCK</button>
+                    <% } %>
+
+                    <div class="product-extra-info">
+                        <p><i class="fa-solid fa-truck"></i> Free standard shipping on orders over Rs. <%= freeShippingThreshold %></p>
+                        <p><i class="fa-solid fa-rotate-left"></i> Easy 7-day return and exchange policy</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</main>
+
+<%- include("partials/footer") %>
